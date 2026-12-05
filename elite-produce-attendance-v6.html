@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elite Produce — نظام الحضور والانصراف الذكي</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #f0fdfa;
+    --accent: #d97706;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 48px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 18px 24px;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-sub {
+    font-size: 0.88rem;
+    opacity: 0.9;
+  }
+
+  .live-clock {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 190px;
+  }
+
+  .clock-time {
+    font-size: 1.3rem;
+    font-weight: 700;
+    direction: ltr;
+  }
+
+  .clock-date {
+    font-size: 0.82rem;
+    opacity: 0.92;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 22px auto 0;
+    padding: 0 16px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .card-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+    padding: 14px 22px;
+    font-size: 1rem;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+    padding: 14px 22px;
+    font-size: 1rem;
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+
+  .btn-outline {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid #99f6e4;
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .badge-ok {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .badge-bad {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .status-banner {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .hint {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .lock-box {
+    max-width: 460px;
+    margin: 12px auto;
+  }
+
+  footer {
+    max-width: 1120px;
+    margin: 28px auto 0;
+    padding: 0 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار Elite Produce">
+        <rect width="48" height="48" rx="12" fill="#ffffff" fill-opacity="0.16"/>
+        <path d="M24 9C16.5 14 13 20.5 14.5 28.5C15.5 33.8 19.5 37.5 24 39C28.5 37.5 32.5 33.8 33.5 28.5C35 20.5 31.5 14 24 9Z" fill="#a7f3d0"/>
+        <path d="M24 13V36" stroke="#064e3b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 22C20.5 20.5 18.5 18.5 17.5 16.5" stroke="#064e3b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 27C27.5 25.5 29.5 23.5 30.5 21.5" stroke="#064e3b" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="36" cy="13" r="4.5" fill="#fbbf24"/>
+      </svg>
+      <div>
+        <div class="brand-title">Elite Produce</div>
+        <div class="brand-sub">نظام الحضور والانصراف بالموقع والوقت</div>
+      </div>
+    </div>
+
+    <div class="live-clock">
+      <div class="clock-time" id="liveTime">--:--:--</div>
+      <div class="clock-date" id="liveDate">جارٍ التحميل...</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" id="tabEmployeeBtn" type="button">تسجيل الموظف</button>
+    <button class="tab-btn" id="tabAdminBtn" type="button">الإدارة / HR (محمي)</button>
+  </div>
+
+  <section id="employeeTab">
+    <div class="card">
+      <div class="card-title">
+        <span>بيانات الموظف والفرع</span>
+        <span class="badge badge-ok" id="employeesCountBadge">0 موظف مسجل</span>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="empSelect">اختر اسم الموظف</label>
+          <select id="empSelect"></select>
+        </div>
+        <div>
+          <label for="empIdDisplay">الرقم الوظيفي</label>
+          <input type="text" id="empIdDisplay" readonly placeholder="يظهر تلقائياً" />
+        </div>
+        <div>
+          <label for="branchSelect">الفرع / موقع العمل</label>
+          <select id="branchSelect"></select>
+        </div>
+      </div>
+
+      <div class="status-banner" id="locationBanner">
+        <strong>حالة الموقع:</strong> جارٍ تحديد موقعك الجغرافي...
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-success" type="button" id="checkInBtn">تسجيل حضور (Check-in)</button>
+        <button class="btn btn-danger" type="button" id="checkOutBtn">تسجيل انصراف (Check-out)</button>
+        <button class="btn btn-secondary" type="button" id="refreshGpsBtn">تحديث الموقع الآن</button>
+      </div>
+
+      <div class="status-banner hidden" id="actionFeedback"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>سجل الحضور والانصراف المسجل على هذا الجهاز</span>
+        <button class="btn btn-outline" type="button" id="exportCsvBtn">تصدير CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>الوقت</th>
+              <th>الاسم</th>
+              <th>الرقم الوظيفي</th>
+              <th>الفرع</th>
+              <th>النوع</th>
+              <th>الحالة</th>
+              <th>المسافة (م)</th>
+              <th>الشيت</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody">
+            <tr>
+              <td colspan="9" style="text-align:center; color: var(--muted);">لا توجد سجلات بعد</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="adminTab" class="hidden">
+    <div class="card lock-box" id="adminLoginCard">
+      <div class="card-title">
+        <span>دخول الإدارة (Admin Login)</span>
+        <span class="badge badge-warn">مقفل</span>
+      </div>
+      <p class="hint" style="margin-bottom: 12px;">
+        لإضافة أو تعديل أسماء الموظفين والمواقع وإعدادات الشيت، أدخل بيانات الأدمن.
+        (الافتراضي: المستخدم <strong>admin</strong> — كلمة المرور <strong>1234</strong>)
+      </p>
+      <div style="margin-bottom: 12px;">
+        <label for="adminUsernameInput">اسم المستخدم (Admin)</label>
+        <input type="text" id="adminUsernameInput" placeholder="admin" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label for="adminPasswordInput">كلمة المرور (Password)</label>
+        <input type="password" id="adminPasswordInput" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" type="button" id="adminLoginBtn">تسجيل الدخول</button>
+      <div class="status-banner hidden" id="adminLoginFeedback"></div>
+    </div>
+
+    <div id="adminPanelContent" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>حالة جلسة الأدمن</span>
+          <button class="btn btn-secondary btn-sm" type="button" id="adminLogoutBtn">تسجيل خروج</button>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label for="newAdminUser">اسم مستخدم الأدمن</label>
+            <input type="text" id="newAdminUser" />
+          </div>
+          <div>
+            <label for="newAdminPass">كلمة مرور الأدمن الجديدة</label>
+            <input type="password" id="newAdminPass" placeholder="اتركه فارغاً للإبقاء على الحالية" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn btn-outline" style="width:100%;" type="button" id="updateAdminCredsBtn">تحديث بيانات الأدمن</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">إدارة أسماء الموظفين</div>
+        <div class="grid-3">
+          <div>
+            <label for="addEmpName">اسم الموظف</label>
+            <input type="text" id="addEmpName" placeholder="مثال: سارة حسن" />
+          </div>
+          <div>
+            <label for="addEmpId">الرقم الوظيفي</label>
+            <input type="text" id="addEmpId" placeholder="مثال: EP-105" />
+          </div>
+          <div>
+            <label for="addEmpBranch">الفرع الافتراضي</label>
+            <select id="addEmpBranch"></select>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" type="button" id="addEmpBtn">إضافة موظف</button>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الرقم الوظيفي</th>
+                <th>الفرع الافتراضي</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="employeesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">إدارة المواقع والفروع</div>
+        <div class="grid-4">
+          <div>
+            <label for="addBranchName">اسم الموقع / الفرع</label>
+            <input type="text" id="addBranchName" placeholder="مثال: فرع العبور" />
+          </div>
+          <div>
+            <label for="addBranchLat">خط العرض (Latitude)</label>
+            <input type="number" step="any" id="addBranchLat" placeholder="30.2280" />
+          </div>
+          <div>
+            <label for="addBranchLng">خط الطول (Longitude)</label>
+            <input type="number" step="any" id="addBranchLng" placeholder="31.4980" />
+          </div>
+          <div>
+            <label for="addBranchRadius">النطاق المسموح (متر)</label>
+            <input type="number" id="addBranchRadius" value="150" />
+          </div>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" type="button" id="addBranchBtn">إضافة موقع</button>
+          <button class="btn btn-secondary" type="button" id="fillCurrentGpsBtn">ملء الإحداثيات من موقعي الحالي</button>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الموقع</th>
+                <th>خط العرض (Lat)</th>
+                <th>خط الطول (Lng)</th>
+                <th>النطاق (م)</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="branchesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">مواعيد الدوام وربط Google Sheets</div>
+        <div class="grid-2">
+          <div>
+            <label for="shiftStart">بداية الدوام الرسمي</label>
+            <input type="time" id="shiftStart" value="09:00" />
+          </div>
+          <div>
+            <label for="graceMinutes">فترة السماح للتأخير (بالدقائق)</label>
+            <input type="number" id="graceMinutes" value="15" />
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+          <label for="adminSheetUrl">رابط Web App URL (Google Sheets)</label>
+          <input type="url" id="adminSheetUrl" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" type="button" id="saveShiftSheetBtn">حفظ الدوام ورابط الشيت</button>
+          <button class="btn btn-outline" type="button" id="testSheetBtn">اختبار الاتصال بالشيت</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Elite Produce — نظام إدارة الحضور والانصراف بالموقع الجغرافي والوقت
+</footer>
+
+<script>
+  const STORAGE_KEYS = {
+    logs: "elite_produce_attendance_logs_v6",
+    settings: "elite_produce_attendance_settings_v6",
+    sheetUrl: "elite_produce_sheet_url_v6",
+    employees: "elite_produce_employees_v6",
+    branches: "elite_produce_branches_v6",
+    adminAuth: "elite_produce_admin_auth_v6",
+    lastEmployeeId: "elite_produce_last_emp_id_v6"
+  };
+
+  let currentCoords = null;
+  let isAdminAuthenticated = false;
+
+  function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  function getAdminAuth() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.adminAuth) || "null");
+    if (saved && saved.username && saved.passwordHash) return saved;
+    const defaults = { username: "admin", passwordHash: hashString("1234") };
+    localStorage.setItem(STORAGE_KEYS.adminAuth, JSON.stringify(defaults));
+    return defaults;
+  }
+
+  function switchTab(tab) {
+    const isEmp = tab === "employee";
+    document.getElementById("employeeTab").classList.toggle("hidden", !isEmp);
+    document.getElementById("adminTab").classList.toggle("hidden", isEmp);
+    document.getElementById("tabEmployeeBtn").classList.toggle("active", isEmp);
+    document.getElementById("tabAdminBtn").classList.toggle("active", !isEmp);
+  }
+
+  function loginAdmin() {
+    const userInput = document.getElementById("adminUsernameInput").value.trim();
+    const passInput = document.getElementById("adminPasswordInput").value;
+    const auth = getAdminAuth();
+    const fb = document.getElementById("adminLoginFeedback");
+
+    if (userInput === auth.username && hashString(passInput) === auth.passwordHash) {
+      isAdminAuthenticated = true;
+      fb.classList.add("hidden");
+      document.getElementById("adminLoginCard").classList.add("hidden");
+      document.getElementById("adminPanelContent").classList.remove("hidden");
+      document.getElementById("newAdminUser").value = auth.username;
+      document.getElementById("newAdminPass").value = "";
+      renderAdminTables();
+      syncAdminFormInputs();
+    } else {
+      fb.classList.remove("hidden");
+      fb.innerHTML = '<span class="badge badge-bad">خطأ</span> اسم المستخدم أو كلمة المرور غير صحيحة.';
+    }
+  }
+
+  function logoutAdmin() {
+    isAdminAuthenticated = false;
+    document.getElementById("adminPasswordInput").value = "";
+    document.getElementById("adminPanelContent").classList.add("hidden");
+    document.getElementById("adminLoginCard").classList.remove("hidden");
+  }
+
+  function updateAdminCredentials() {
+    if (!isAdminAuthenticated) return;
+    const newUser = document.getElementById("newAdminUser").value.trim();
+    const newPass = document.getElementById("newAdminPass").value;
+    const current = getAdminAuth();
+
+    if (!newUser) {
+      alert("يرجى إدخال اسم مستخدم للأدمن.");
+      return;
+    }
+    const updated = {
+      username: newUser,
+      passwordHash: newPass ? hashString(newPass) : current.passwordHash
+    };
+    localStorage.setItem(STORAGE_KEYS.adminAuth, JSON.stringify(updated));
+    document.getElementById("newAdminPass").value = "";
+    alert("تم تحديث بيانات دخول الأدمن بنجاح.");
+  }
+
+  function getEmployees() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.employees) || "null");
+    if (Array.isArray(saved) && saved.length) return saved;
+    const defaults = [
+      { id: "EP-101", name: "أحمد محمود", branchId: "main" },
+      { id: "EP-102", name: "محمود إبراهيم", branchId: "packing" }
+    ];
+    localStorage.setItem(STORAGE_KEYS.employees, JSON.stringify(defaults));
+    return defaults;
+  }
+
+  function saveEmployees(list) {
+    localStorage.setItem(STORAGE_KEYS.employees, JSON.stringify(list));
+    populateEmployeeSelect();
+    renderAdminTables();
+  }
+
+  function addEmployee() {
+    if (!isAdminAuthenticated) return;
+    const name = document.getElementById("addEmpName").value.trim();
+    const id = document.getElementById("addEmpId").value.trim();
+    const branchId = document.getElementById("addEmpBranch").value;
+
+    if (!name || !id) {
+      alert("يرجى إدخال اسم الموظف والرقم الوظيفي.");
+      return;
+    }
+    const list = getEmployees();
+    if (list.some((e) => e.id.toLowerCase() === id.toLowerCase())) {
+      alert("هذا الرقم الوظيفي مستخدم بالفعل.");
+      return;
+    }
+    list.push({ id, name, branchId });
+    saveEmployees(list);
+    document.getElementById("addEmpName").value = "";
+    document.getElementById("addEmpId").value = "";
+  }
+
+  function deleteEmployee(id) {
+    if (!isAdminAuthenticated) return;
+    const list = getEmployees().filter((e) => e.id !== id);
+    saveEmployees(list);
+  }
+
+  function getBranches() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.branches) || "null");
+    if (Array.isArray(saved) && saved.length) return saved;
+    const defaults = [
+      { id: "main", name: "المقر الرئيسي - Elite Produce", lat: 30.0444, lng: 31.2357, radius: 150 },
+      { id: "packing", name: "محطة التعبئة والفرز", lat: 30.0500, lng: 31.2400, radius: 150 }
+    ];
+    localStorage.setItem(STORAGE_KEYS.branches, JSON.stringify(defaults));
+    return defaults;
+  }
+
+  function saveBranches(list) {
+    localStorage.setItem(STORAGE_KEYS.branches, JSON.stringify(list));
+    populateBranchSelects();
+    renderAdminTables();
+    updateLocationCheck();
+  }
+
+  function addBranch() {
+    if (!isAdminAuthenticated) return;
+    const name = document.getElementById("addBranchName").value.trim();
+    const lat = parseFloat(document.getElementById("addBranchLat").value);
+    const lng = parseFloat(document.getElementById("addBranchLng").value);
+    const radius = parseFloat(document.getElementById("addBranchRadius").value) || 150;
+
+    if (!name || Number.isNaN(lat) || Number.isNaN(lng)) {
+      alert("يرجى إدخال اسم الموقع وخط العرض وخط الطول بشكل صحيح.");
+      return;
+    }
+    const list = getBranches();
+    const id = "branch_" + Date.now();
+    list.push({ id, name, lat, lng, radius });
+    saveBranches(list);
+    document.getElementById("addBranchName").value = "";
+    document.getElementById("addBranchLat").value = "";
+    document.getElementById("addBranchLng").value = "";
+  }
+
+  function deleteBranch(id) {
+    if (!isAdminAuthenticated) return;
+    const list = getBranches();
+    if (list.length <= 1) {
+      alert("يجب الإبقاء على موقع واحد على الأقل.");
+      return;
+    }
+    saveBranches(list.filter((b) => b.id !== id));
+  }
+
+  function fillBranchWithCurrentGPS() {
+    if (!currentCoords) {
+      alert("لم يتم تحديد موقعك الحالي بعد، اضغط تحديث الموقع في تبويب الموظف أولاً.");
+      return;
+    }
+    document.getElementById("addBranchLat").value = currentCoords.lat.toFixed(6);
+    document.getElementById("addBranchLng").value = currentCoords.lng.toFixed(6);
+  }
+
+  function populateEmployeeSelect() {
+    const select = document.getElementById("empSelect");
+    const list = getEmployees();
+    document.getElementById("employeesCountBadge").textContent = `${list.length} موظف مسجل`;
+
+    if (!list.length) {
+      select.innerHTML = '<option value="">لا يوجد موظفون مضافون</option>';
+      document.getElementById("empIdDisplay").value = "";
+      return;
+    }
+
+    const lastId = localStorage.getItem(STORAGE_KEYS.lastEmployeeId);
+    select.innerHTML = list.map((e) => `<option value="${e.id}">${e.name}</option>`).join("");
+    if (lastId && list.some((e) => e.id === lastId)) {
+      select.value = lastId;
+    }
+    onEmployeeSelectChange();
+  }
+
+  function onEmployeeSelectChange() {
+    const empId = document.getElementById("empSelect").value;
+    const emp = getEmployees().find((e) => e.id === empId);
+    if (!emp) {
+      document.getElementById("empIdDisplay").value = "";
+      return;
+    }
+    localStorage.setItem(STORAGE_KEYS.lastEmployeeId, emp.id);
+    document.getElementById("empIdDisplay").value = emp.id;
+    const branchSelect = document.getElementById("branchSelect");
+    if (emp.branchId && [...branchSelect.options].some((o) => o.value === emp.branchId)) {
+      branchSelect.value = emp.branchId;
+    }
+    updateLocationCheck();
+  }
+
+  function populateBranchSelects() {
+    const branches = getBranches();
+    const empBranchSelect = document.getElementById("branchSelect");
+    const adminEmpBranch = document.getElementById("addEmpBranch");
+
+    const optionsHtml = branches.map((b) => `<option value="${b.id}">${b.name}</option>`).join("");
+    const prevSelected = empBranchSelect.value;
+    empBranchSelect.innerHTML = optionsHtml;
+    if (prevSelected && branches.some((b) => b.id === prevSelected)) {
+      empBranchSelect.value = prevSelected;
+    }
+    adminEmpBranch.innerHTML = optionsHtml;
+  }
+
+  function renderAdminTables() {
+    const employees = getEmployees();
+    const branches = getBranches();
+    const branchMap = Object.fromEntries(branches.map((b) => [b.id, b.name]));
+
+    const empBody = document.getElementById("employeesTableBody");
+    empBody.innerHTML = employees.map((e) => `
+      <tr>
+        <td>${e.name}</td>
+        <td>${e.id}</td>
+        <td>${branchMap[e.branchId] || "-"}</td>
+        <td><button class="btn btn-danger btn-sm del-emp-btn" data-emp-id="${e.id}" type="button">حذف</button></td>
+      </tr>
+    `).join("") || '<tr><td colspan="4" style="text-align:center;">لا يوجد موظفون</td></tr>';
+
+    empBody.querySelectorAll(".del-emp-btn").forEach((btn) => {
+      btn.addEventListener("click", () => deleteEmployee(btn.dataset.empId));
+    });
+
+    const brBody = document.getElementById("branchesTableBody");
+    brBody.innerHTML = branches.map((b) => `
+      <tr>
+        <td>${b.name}</td>
+        <td dir="ltr">${b.lat}</td>
+        <td dir="ltr">${b.lng}</td>
+        <td>${b.radius}</td>
+        <td><button class="btn btn-danger btn-sm del-br-btn" data-branch-id="${b.id}" type="button">حذف</button></td>
+      </tr>
+    `).join("");
+
+    brBody.querySelectorAll(".del-br-btn").forEach((btn) => {
+      btn.addEventListener("click", () => deleteBranch(btn.dataset.branchId));
+    });
+  }
+
+  function loadSettings() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "null");
+    return saved || { shiftStart: "09:00", graceMinutes: 15 };
+  }
+
+  function getSheetUrl() {
+    return (localStorage.getItem(STORAGE_KEYS.sheetUrl) || "").trim();
+  }
+
+  function syncAdminFormInputs() {
+    const settings = loadSettings();
+    document.getElementById("shiftStart").value = settings.shiftStart;
+    document.getElementById("graceMinutes").value = settings.graceMinutes;
+    document.getElementById("adminSheetUrl").value = getSheetUrl();
+  }
+
+  function saveShiftAndSheet() {
+    if (!isAdminAuthenticated) return;
+    const settings = {
+      shiftStart: document.getElementById("shiftStart").value || "09:00",
+      graceMinutes: parseInt(document.getElementById("graceMinutes").value, 10) || 15
+    };
+    const url = document.getElementById("adminSheetUrl").value.trim();
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+    localStorage.setItem(STORAGE_KEYS.sheetUrl, url);
+    alert("تم حفظ مواعيد الدوام ورابط Google Sheets بنجاح.");
+  }
+
+  async function testSheetConnection() {
+    const url = getSheetUrl();
+    if (!url) {
+      alert("يرجى لصق رابط Web App وحفظه أولاً.");
+      return;
+    }
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.ok) {
+        alert("تم الاتصال بنجاح مع Google Sheets!");
+      } else {
+        alert("تم الوصول للرابط ولكن الاستجابة غير متوقعة.");
+      }
+    } catch (err) {
+      alert("تعذر الاتصال بالشيت مباشرة. تأكد من صحة الرابط ونشر Apps Script لـ Anyone.");
+    }
+  }
+
+  function updateClock() {
+    const now = new Date();
+    document.getElementById("liveTime").textContent = now.toLocaleTimeString("en-GB");
+    document.getElementById("liveDate").textContent = now.toLocaleDateString("ar-EG", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function haversineMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function refreshGPS() {
+    const banner = document.getElementById("locationBanner");
+    if (!navigator.geolocation) {
+      banner.innerHTML = "<strong>حالة الموقع:</strong> المتصفح لا يدعم تحديد الموقع الجغرافي.";
+      return;
+    }
+    banner.innerHTML = "<strong>حالة الموقع:</strong> جارٍ قراءة إحداثيات GPS...";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        currentCoords = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: Math.round(pos.coords.accuracy || 0)
+        };
+        updateLocationCheck();
+      },
+      () => {
+        banner.innerHTML =
+          '<strong>حالة الموقع:</strong> <span class="badge badge-warn">تعذر الوصول للموقع</span> يرجى السماح بصلاحية الموقع (Location) في المتصفح.';
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  function getSelectedBranch() {
+    const branchId = document.getElementById("branchSelect").value;
+    return getBranches().find((b) => b.id === branchId) || getBranches()[0];
+  }
+
+  function updateLocationCheck() {
+    const banner = document.getElementById("locationBanner");
+    const branch = getSelectedBranch();
+    if (!branch) return;
+    if (!currentCoords) {
+      banner.innerHTML = `<strong>حالة الموقع (${branch.name}):</strong> بانتظار تحديد الموقع (النطاق المسموح: ${branch.radius} متر).`;
+      return;
+    }
+    const dist = Math.round(haversineMeters(currentCoords.lat, currentCoords.lng, branch.lat, branch.lng));
+    const inside = dist <= branch.radius;
+    banner.innerHTML = `
+      <strong>حالة الموقع (${branch.name}):</strong>
+      <span class="badge ${inside ? "badge-ok" : "badge-bad"}">${inside ? "داخل النطاق المسموح" : "خارج النطاق المسموح"}</span>
+      — المسافة: <strong>${dist} متر</strong> (المسموح: ${branch.radius} متر، الدقة: ±${currentCoords.accuracy} م)
+    `;
+  }
+
+  function evaluateTimeStatus(type, now) {
+    if (type === "انصراف") return "انصراف مسجل";
+    const settings = loadSettings();
+    const [sh, sm] = (settings.shiftStart || "09:00").split(":").map(Number);
+    const shiftMinutes = sh * 60 + sm + (Number(settings.graceMinutes) || 0);
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    return currentMinutes <= shiftMinutes ? "حضور في الموعد" : "متأخر";
+  }
+
+  function showFeedback(message, level = "ok") {
+    const box = document.getElementById("actionFeedback");
+    box.classList.remove("hidden");
+    const badgeClass = level === "ok" ? "badge-ok" : level === "bad" ? "badge-bad" : "badge-warn";
+    box.innerHTML = `<span class="badge ${badgeClass}">تنبيه</span> ${message}`;
+  }
+
+  async function recordAttendance(type) {
+    const empId = document.getElementById("empSelect").value;
+    const emp = getEmployees().find((e) => e.id === empId);
+    const branch = getSelectedBranch();
+
+    if (!emp || !branch) {
+      showFeedback("يرجى اختيار موظف وفرع صحيحين.", "warn");
+      return;
+    }
+
+    const now = new Date();
+    const dateStr = now.toISOString().slice(0, 10);
+    const timeStr = now.toLocaleTimeString("en-GB");
+
+    const distanceMeters = currentCoords
+      ? Math.round(haversineMeters(currentCoords.lat, currentCoords.lng, branch.lat, branch.lng))
+      : null;
+
+    const inZone = distanceMeters !== null ? distanceMeters <= branch.radius : false;
+    if (!inZone) {
+      showFeedback(`أنت خارج النطاق المسموح لفرع (${branch.name}) أو لم يتم تحديد موقعك بدقة.`, "bad");
+      return;
+    }
+
+    const status = evaluateTimeStatus(type, now);
+    const record = {
+      date: dateStr,
+      time: timeStr,
+      employeeName: emp.name,
+      employeeId: emp.id,
+      branchName: branch.name,
+      type,
+      status,
+      distanceMeters,
+      accuracyMeters: currentCoords ? currentCoords.accuracy : "",
+      lat: currentCoords ? currentCoords.lat : "",
+      lng: currentCoords ? currentCoords.lng : "",
+      company: "Elite Produce",
+      sheetSynced: "محلي فقط"
+    };
+
+    const sheetUrl = getSheetUrl();
+    if (sheetUrl) {
+      try {
+        await fetch(sheetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        record.sheetSynced = "تم الإرسال";
+      } catch (e) {
+        record.sheetSynced = "فشل الإرسال";
+      }
+    }
+
+    const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.logs) || "[]");
+    logs.unshift(record);
+    localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
+    renderLogs();
+    showFeedback(`تم تسجيل (${type}) للموظف ${emp.name} — الحالة: ${status} (${record.sheetSynced}).`, "ok");
+  }
+
+  function renderLogs() {
+    const tbody = document.getElementById("logsTableBody");
+    const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.logs) || "[]");
+    if (!logs.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color: var(--muted);">لا توجد سجلات بعد</td></tr>';
+      return;
+    }
+    tbody.innerHTML = logs.map((r) => `
+      <tr>
+        <td>${r.date}</td>
+        <td dir="ltr">${r.time}</td>
+        <td>${r.employeeName}</td>
+        <td>${r.employeeId}</td>
+        <td>${r.branchName}</td>
+        <td>${r.type}</td>
+        <td>${r.status}</td>
+        <td>${r.distanceMeters ?? "-"}</td>
+        <td>${r.sheetSynced}</td>
+      </tr>
+    `).join("");
+  }
+
+  function exportCSV() {
+    const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.logs) || "[]");
+    if (!logs.length) {
+      showFeedback("لا توجد سجلات لتصديرها.", "warn");
+      return;
+    }
+    const headers = ["التاريخ", "الوقت", "اسم الموظف", "الرقم الوظيفي", "الفرع", "النوع", "الحالة", "المسافة (م)", "الشركة"];
+    const rows = logs.map((r) => [
+      r.date, r.time, r.employeeName, r.employeeId, r.branchName, r.type, r.status, r.distanceMeters ?? "", r.company
+    ]);
+    const csvContent = "\uFEFF" + [headers, ...rows].map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `elite_produce_attendance_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function bindEvents() {
+    document.getElementById("tabEmployeeBtn").addEventListener("click", () => switchTab("employee"));
+    document.getElementById("tabAdminBtn").addEventListener("click", () => switchTab("admin"));
+    document.getElementById("empSelect").addEventListener("change", onEmployeeSelectChange);
+    document.getElementById("branchSelect").addEventListener("change", updateLocationCheck);
+    document.getElementById("checkInBtn").addEventListener("click", () => recordAttendance("حضور"));
+    document.getElementById("checkOutBtn").addEventListener("click", () => recordAttendance("انصراف"));
+    document.getElementById("refreshGpsBtn").addEventListener("click", refreshGPS);
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCSV);
+    document.getElementById("adminLoginBtn").addEventListener("click", loginAdmin);
+    document.getElementById("adminPasswordInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loginAdmin();
+    });
+    document.getElementById("adminLogoutBtn").addEventListener("click", logoutAdmin);
+    document.getElementById("updateAdminCredsBtn").addEventListener("click", updateAdminCredentials);
+    document.getElementById("addEmpBtn").addEventListener("click", addEmployee);
+    document.getElementById("addBranchBtn").addEventListener("click", addBranch);
+    document.getElementById("fillCurrentGpsBtn").addEventListener("click", fillBranchWithCurrentGPS);
+    document.getElementById("saveShiftSheetBtn").addEventListener("click", saveShiftAndSheet);
+    document.getElementById("testSheetBtn").addEventListener("click", testSheetConnection);
+  }
+
+  (function init() {
+    bindEvents();
+    updateClock();
+    setInterval(updateClock, 1000);
+    populateBranchSelects();
+    populateEmployeeSelect();
+    renderLogs();
+    refreshGPS();
+  })();
+</script>
+</body>
+</html>
